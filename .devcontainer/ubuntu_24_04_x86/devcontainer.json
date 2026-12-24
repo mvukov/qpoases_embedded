@@ -1,0 +1,19 @@
+{
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": ["anthropic.claude-code"]
+    }
+  },
+  "remoteUser": "vscode",
+  "mounts": [
+    "source=/home/${localEnv:USER}/dev/tmp/qpoases_embedded_cache,target=/home/vscode/.cache,type=bind,consistency=cached"
+  ],
+  "runArgs": ["--init"],
+  "remoteEnv": {
+    "CLAUDE_CONFIG_DIR": "/home/vscode/.cache/.claude",
+    "GH_CONFIG_DIR": "/home/vscode/.cache/gh"
+  }
+}
