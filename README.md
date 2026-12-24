@@ -25,7 +25,7 @@ not supported. The module is not published in the Bazel Central Registry, so add
 the following to your `MODULE.bazel`:
 
 ```starlark
-bazel_dep(name = "qpoases_embedded", version = "0.1.0")
+bazel_dep(name = "qpoases_embedded", version = "0.2.0")
 git_override(
     module_name = "qpoases_embedded",
     commit = "<commit SHA>",
