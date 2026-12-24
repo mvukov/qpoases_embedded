@@ -33,7 +33,7 @@ namespace qpoases_embedded {
 // qp_test_data_vectors: vector of test data that is automatically generated.
 // This vector is provided in an auto-generated file.
 
-void PrepareBenchmarkArguments(benchmark::internal::Benchmark* b) {
+void PrepareBenchmarkArguments(benchmark::Benchmark* b) {
   for (const auto& test_data : qp_test_data_vectors) {
     b->Args({test_data.num_variables, test_data.num_constraints});
   }

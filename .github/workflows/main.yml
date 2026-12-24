@@ -1,0 +1,19 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    # Keep in sync with the image used in .devcontainer/ubuntu_24_04_x86/Dockerfile.
+    container: mvukov/bazel-builder:commit-6011b9ded2b43b5bdc4122b3f78371c852e367f1
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build & Test
+        run: bazel test -c dbg --lockfile_mode=error //...

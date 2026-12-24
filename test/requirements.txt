@@ -1,2 +1,2 @@
-casadi==3.5.4
+casadi==3.8.2
 numpy

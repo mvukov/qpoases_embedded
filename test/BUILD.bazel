@@ -1,16 +1,34 @@
 """ Defines tests and benchmarks.
 """
 
-load("//test:data_generator.bzl", "data_generator")
 load("@qpoases_embedded_pip_deps//:requirements.bzl", "requirement")
+load("@rules_cc//cc:cc_binary.bzl", "cc_binary")
+load("@rules_cc//cc:cc_library.bzl", "cc_library")
+load("@rules_cc//cc:cc_test.bzl", "cc_test")
+load("@rules_python//python:pip.bzl", "compile_pip_requirements")
+load("@rules_python//python:py_binary.bzl", "py_binary")
+load("@rules_python//python:py_library.bzl", "py_library")
+load("//test:data_generator.bzl", "data_generator")
+
+# To update the lock file, run: bazel run //test:requirements.update
+compile_pip_requirements(
+    name = "requirements",
+    src = "requirements.txt",
+    requirements_txt = "requirements_lock.txt",
+)
+
+py_library(
+    name = "common",
+    srcs = ["common.py"],
+    imports = ["."],
+    deps = [requirement("numpy")],
+)
 
 py_binary(
     name = "chain_mass_nmpc",
-    srcs = [
-        "chain_mass_nmpc.py",
-        "common.py",
-    ],
+    srcs = ["chain_mass_nmpc.py"],
     deps = [
+        ":common",
         requirement("casadi"),
         requirement("numpy"),
     ],
@@ -18,11 +36,9 @@ py_binary(
 
 py_binary(
     name = "hanging_chain",
-    srcs = [
-        "hanging_chain.py",
-        "common.py",
-    ],
+    srcs = ["hanging_chain.py"],
     deps = [
+        ":common",
         requirement("casadi"),
         requirement("numpy"),
     ],
@@ -59,14 +75,14 @@ cc_test(
     deps = [
         "//:qpoases_embedded",
         "//:utils",
-        "@com_google_googletest//:gtest_main",
+        "@googletest//:gtest_main",
     ],
 )
 
 cc_library(
     name = "benchmark_helpers",
     hdrs = ["benchmark_helpers.h"],
-    deps = ["@com_github_google_benchmark//:benchmark"],
+    deps = ["@google_benchmark//:benchmark"],
 )
 
 cc_binary(
@@ -83,7 +99,7 @@ cc_binary(
     deps = [
         ":benchmark_helpers",
         "//:qpoases_embedded",
-        "@com_github_google_benchmark//:benchmark",
+        "@google_benchmark//:benchmark",
     ],
 )
 
@@ -101,6 +117,6 @@ cc_binary(
     deps = [
         ":benchmark_helpers",
         "//:qpoases_embedded",
-        "@com_github_google_benchmark//:benchmark",
+        "@google_benchmark//:benchmark",
     ],
 )
