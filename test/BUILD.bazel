@@ -46,14 +46,16 @@ py_binary(
 genrule(
     name = "chain_mass_nmpc_data_generator",
     outs = ["include/qpoases_embedded/chain_mass_nmpc_test_data.h"],
-    cmd = "$(execpath :chain_mass_nmpc) $@",
+    # qpOASES unconditionally prints a copyright notice to stdout.
+    cmd = "$(execpath :chain_mass_nmpc) $@ > /dev/null",
     tools = [":chain_mass_nmpc"],
 )
 
 genrule(
     name = "hanging_chain_data_generator",
     outs = ["include/qpoases_embedded/hanging_chain_test_data.h"],
-    cmd = "$(execpath :hanging_chain) $@",
+    # qpOASES unconditionally prints a copyright notice to stdout.
+    cmd = "$(execpath :hanging_chain) $@ > /dev/null",
     tools = [":hanging_chain"],
 )
 
