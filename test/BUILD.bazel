@@ -8,7 +8,6 @@ load("@rules_cc//cc:cc_test.bzl", "cc_test")
 load("@rules_python//python:pip.bzl", "compile_pip_requirements")
 load("@rules_python//python:py_binary.bzl", "py_binary")
 load("@rules_python//python:py_library.bzl", "py_library")
-load("//test:data_generator.bzl", "data_generator")
 
 # To update the lock file, run: bazel run //test:requirements.update
 compile_pip_requirements(
@@ -44,16 +43,18 @@ py_binary(
     ],
 )
 
-data_generator(
+genrule(
     name = "chain_mass_nmpc_data_generator",
-    generator = ":chain_mass_nmpc",
-    output = "include/qpoases_embedded/chain_mass_nmpc_test_data.h"
+    outs = ["include/qpoases_embedded/chain_mass_nmpc_test_data.h"],
+    cmd = "$(execpath :chain_mass_nmpc) $@",
+    tools = [":chain_mass_nmpc"],
 )
 
-data_generator(
+genrule(
     name = "hanging_chain_data_generator",
-    generator = ":hanging_chain",
-    output = "include/qpoases_embedded/hanging_chain_test_data.h"
+    outs = ["include/qpoases_embedded/hanging_chain_test_data.h"],
+    cmd = "$(execpath :hanging_chain) $@",
+    tools = [":hanging_chain"],
 )
 
 cc_test(
