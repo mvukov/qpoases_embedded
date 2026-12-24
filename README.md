@@ -1,6 +1,6 @@
 # qpQOASES embedded
 
-[![CI](https://github.com/mvukov/qpoases_embedded/actions/workflows/main.yml/badge.svg)](https://github.com/mvukov/qpoases_embedded/actions/workflows/main.yml)
+[![CI](https://github.com/mvukov/qpoases_embedded/actions/workflows/main.yml/badge.svg?branch=master)](https://github.com/mvukov/qpoases_embedded/actions/workflows/main.yml)
 
 This is an unofficial fork of [qpOASES](https://github.com/coin-or/qpOASES)
 QP solver. The starting point was the embedded version of the solver that
